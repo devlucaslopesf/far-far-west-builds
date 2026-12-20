@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2314120e' stroke='%23c9973f' stroke-width='3'/%3E%3Cpolygon fill='%23c9973f' points='32,10 37,24 52,21 42,32 52,43 37,40 32,54 27,40 12,43 22,32 12,21 27,24'/%3E%3C/svg%3E"><meta property="og:title" content="Far Far West — Build Planner"><meta property="og:description" content="Escolha três Spells e gere uma build completa para Far Far West."><title>Far Far West — Build Planner</title>
+<meta name="claude:search" content="Planejador de builds para o jogo Far Far West. Escolha três Spells e gere uma ficha com arma, Jokers, upgrades e estratégia, usando dados de wikis da comunidade. Visual escuro com detalhes dourados, parecido com um build planner de wiki.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500;600&family=Rye&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14120e;--paper:#1c1914;--edge:#38312600;--line:#3a3328;--ink:#e8e0cf;--dim:#9a8f7b;--brass:#c9973f;--rust:#b0532f;--ok:#8aa86a;--rad:3px;--tf:Rye,Georgia,serif;box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Barlow,"Segoe UI",Arial,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:0 16px 70px}
+header{padding:34px 0 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+h1{font-family:var(--tf);font-weight:400;font-size:clamp(26px,4.6vw,40px);line-height:1;margin:0;color:var(--brass);letter-spacing:.02em}
+.sub{margin:6px 0 0;color:var(--dim)}
+.lab{font:600 13px/1 "Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.sec{margin-top:34px;border-top:2px solid var(--brass);padding-top:8px}
+.sec>h2{display:flex;justify-content:space-between;gap:10px;margin:0 0 12px;font:600 14px/1.2 "Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--brass)}
+.sec>h2 span{color:var(--dim);letter-spacing:.06em;text-transform:none;font-weight:500}
+.pan{background:var(--paper);border:1px solid var(--line);border-radius:var(--rad);padding:12px}
+.g2,.g3{display:grid;gap:14px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.pic{position:relative;aspect-ratio:16/10;background:#0d0b08;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;margin-bottom:10px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.pic span{font-size:12px;color:var(--dim)}
+.nm{font:600 20px/1.1 "Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.04em}
+.mut{color:var(--dim)}.sm{font-size:13px}.warn{color:#d98262}.okc{color:var(--ok)}
+.tag{display:inline-block;font:600 11px/1 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:3px 6px;margin:0 4px 4px 0;color:var(--dim)}
+.r-Fine{color:#8fc18f}.r-Prime{color:#6db3f2}.r-Mythic{color:#c07af0}.r-Legendary{color:#f0a63a}.r-Unique{color:#f06a6a}
+.ph{flex:none;width:52px;height:52px;position:relative;display:grid;place-items:center;font:600 20px Rye,serif;color:#1a1409;border-radius:3px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:3px;background:#0d0b08}.ph i{position:absolute;bottom:0;right:0;font:9px/1 sans-serif;background:#000b;color:#fff;padding:1px 3px;font-style:normal}
+.ui{width:22px;height:22px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.slot{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px dashed var(--brass);padding:12px;cursor:pointer;min-height:76px}
+.slot:hover{background:color-mix(in srgb,var(--brass) 8%,var(--paper))}
+.key{flex:none;width:34px;height:34px;border:1px solid var(--brass);border-radius:5px;display:grid;place-items:center;font:600 16px "Barlow Condensed",sans-serif;color:var(--brass)}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 10px}
+button{font:600 13px/1 "Barlow Condensed",Arial Narrow,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);padding:10px 14px;border-radius:2px}
+button:hover{border-color:var(--brass);color:var(--brass)}button.on{background:var(--brass);border-color:var(--brass);color:#1a1409}
+.cta{display:block;margin:22px 0 0 auto;padding:15px 38px;font-size:16px;background:var(--brass);border-color:var(--brass);color:#1a1409}
+.cta:hover{background:#dcad55;color:#1a1409}.cta:disabled{opacity:.3;cursor:not-allowed}
+.pks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.pk{display:flex;gap:10px;align-items:center;padding:8px;background:var(--paper);border:1px solid var(--line);cursor:pointer}
+.pk:hover{border-color:var(--brass)}.pk.sel{border-color:var(--brass);background:color-mix(in srgb,var(--brass) 14%,var(--paper))}
+.jr{display:grid;grid-template-columns:48px 1fr auto;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}.jr:last-child{border:0}
+.ur{display:grid;grid-template-columns:24px 1fr 56px 52px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.bar{height:6px;background:#0d0b08;margin-top:3px}.bar>i{display:block;height:100%;background:var(--brass)}
+.note{border-left:3px solid var(--rust);padding:8px 12px;background:var(--paper);color:var(--dim);font-size:13px;margin:12px 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.hide{display:none}
+details{border:1px solid var(--line);padding:8px 12px;margin-top:16px;color:var(--dim);font-size:13px}summary{cursor:pointer;color:var(--ink)}
+a{color:var(--brass)}ul{padding-left:18px;margin:6px 0}
+.brand{display:flex;gap:14px;align-items:center}.logo{flex:none}
+.hbtns{display:flex;gap:8px;align-items:center}
+#cust{margin-top:14px}.cz{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.cz .lab{width:100px}
+.sw{width:22px;height:22px;border-radius:50%;padding:0;border:2px solid var(--line)}.sw.on{border-color:var(--ink)}
+input[type=color]{width:34px;height:30px;border:1px solid var(--line);background:transparent;padding:0}
+input.bn{width:100%;max-width:420px;background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:9px 10px;font:inherit;border-radius:var(--rad);margin-top:8px}
+body.compact{font-size:14px}body.compact .pan{padding:8px}body.compact .sec{margin-top:22px}
+body.noimg .pic img,body.noimg .ph img{display:none}
+@media(max-width:820px){.g3,.slots{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+@media print{body{background:#fff;color:#000}.acts,.flt,#home{display:none!important}.pan{background:#fff}}
+</style></head><body><main>
+<header><div class="brand"><svg class="logo" viewBox="0 0 64 64" width="58" height="58" role="img" aria-label="Far Far West Build Planner"><circle cx="32" cy="32" r="30" fill="none" stroke="var(--brass)" stroke-width="1.5"/><g fill="var(--brass)"><polygon points="32.0,10.0 37.0,23.3 51.1,21.0 42.0,32.0 51.1,43.0 37.0,40.7 32.0,54.0 27.0,40.7 12.9,43.0 22.0,32.0 12.9,21.0 27.0,23.3"/><circle cx="32.0" cy="10.0" r="2.8"/><circle cx="51.1" cy="21.0" r="2.8"/><circle cx="51.1" cy="43.0" r="2.8"/><circle cx="32.0" cy="54.0" r="2.8"/><circle cx="12.9" cy="43.0" r="2.8"/><circle cx="12.9" cy="21.0" r="2.8"/></g><g fill="none" stroke="var(--bg)" stroke-width="3" stroke-linecap="round"><path d="M32 40V24"/><path d="M32 35h-5v-5"/><path d="M32 32h5v-5"/></g></svg><div><h1>FAR FAR WEST</h1><p class="sub">Build Planner — monte sua build ideal escolhendo três Spells.</p></div></div><div class="hbtns"><button id="cz-btn">Personalizar</button></div></header>
+<div id="cust" class="pan hide"></div>
+
+<section id="home">
+<details><summary>De onde vêm os dados e o que ainda falta</summary><p>Spells (30) e armas (14) vêm do Bloxodes. Jokers, Hero, Mount, Granada e limites de upgrade vêm de uma build de exemplo do Wikily: o catálogo completo (153 Jokers, outros Heroes e Mounts) ainda não foi importado. Recomendações são heurísticas, não prova de que a build é a melhor. Ícones são carregados direto dos sites de origem; se falhar, aparece “sem img”.</p></details>
+<div class="slots" id="slots"></div>
+<div class="flt" style="margin-bottom:0"><input class="bn" id="q" placeholder="Buscar Spell pelo nome..." aria-label="Buscar Spell" style="margin:0"><button id="rnd">Escolher aleatórias</button><button id="clr">Limpar</button></div>
+<div class="flt" id="filters"></div>
+<div class="pks" id="spells"></div>
+<div id="prev"></div>
+<button class="cta" id="gen" disabled>GERAR MINHA BUILD</button>
+</section>
+<section id="out" class="hide"></section>
+</main>
+<script>
+const SCH={Acid:'#8fc23a',Cactus:'#5aa469',Elec:'#e6d23a',Fire:'#e2653a',Frost:'#6fc7e8',Voodoo:'#a86fd1'};
+// id|nome|escola|nível|cooldown|efeito|flags (a=ácido p=poça c=cacto f=fogo/elec v=voodoo w=corrompe-cacto h=cura d=dano u=utilidade/controle)
+const SP=`thrower|Thrower|Acid|1|30|Joga jatos de ácido que deixam poças corrosivas.|ad
+geyser|Geyser|Acid|4|45|Entra em erupção e lança inimigos ao ar.|apd
+bubble|Bubble|Acid|12|40|Bolha grande de ácido que estoura em várias poças.|apd
+contagion|Contagion|Acid|20|70|Corrói uma área ampla; inimigos afetados explodem ao morrer.|d
+rain|Rain|Acid|35|120|Chuva ácida sobre uma área grande.|apd
+mino|Mino|Cactus|1|7|Mina de cacto que explode quando pisada.|cd
+pistolero|Pistolero|Cactus|4|40|Torreta de cacto que atira continuamente.|cd
+wallo|Wallo|Cactus|12|40|Parede espinhosa que fere e desacelera.|cu
+decoyo|Decoyo|Cactus|20|95|Cacto dançarino que atrai inimigos e explode.|cd
+bandito|Bandito|Cactus|35|100|Invoca um golem de cacto que luta por você.|cd
+strikes|Strikes|Elec|1|20|Linha de raios sobre os inimigos.|fd
+boing|Boing|Elec|4|15|Pulo instantâneo para escapar do perigo.|fu
+portal|Portal|Elec|12|10|Dois portais que teleportam jogadores e duplicam projéteis de spells.|fu
+swap|Swap|Elec|20|25|Troca de lugar com um inimigo e explode nos dois pontos.|fd
+thunderstrike|Thunderstrike|Elec|35|100|Salta e cai causando explosão em área.|fd
+fireball|Fireball|Fire|1|15|Explode no impacto e deixa chão em chamas.|fd
+firebeam|Firebeam|Fire|4|60|Raio gigante que queima tudo no caminho.|fd
+surcharge|Surcharge|Fire|12|50|Incendeia uma área e detona inimigos já em chamas.|fd
+wisp|Wisp|Fire|20|100|Chama que pula para outro inimigo quando o alvo morre.|fd
+fingerguns|Finger Guns|Fire|35|80|Troca a arma por dedos que disparam balas explosivas de fogo.|fd
+breeze|Breeze|Frost|1|40|Congela inimigos em cone, sem dano.|u
+bridge|Bridge|Frost|4|25|Ponte que protege aliados que a cruzam.|u
+cube|Cube|Frost|12|20|Transforma você ou aliado em cubo de gelo invulnerável.|u
+glaze|Glaze|Frost|20|80|Explosão que fere inimigos e protege aliados próximos.|du
+blizzard|Blizzard|Frost|35|120|Tempestade móvel que fere inimigos e protege aliados.|du
+drain|Drain|Voodoo|1|25|Boneca drena vida de um inimigo e restaura a sua.|vwh
+rescue|Rescue|Voodoo|4|60|Cura ou revive o aliado mais próximo.|vwh
+corruption|Corruption|Voodoo|12|35|Faz um inimigo lutar por você.|vw
+ritual|Ritual|Voodoo|20|100|Círculo de velas que cura aliados dentro dele.|vh
+doll|Doll|Voodoo|35|110|Boneca que dá invulnerabilidade e velocidade aos aliados na zona.|vu`
+.split('\n').map(l=>{const[id,name,sch,lv,cd,fx,fl]=l.split('|');return{id,name,sch,lv:+lv,cd:+cd,fx,fl}});
+const S=Object.fromEntries(SP.map(s=>[s.id,s]));
+// armas: tipo m=melee, g=arma de fogo; tags
+const PRI=[
+['knuckles','Knuckles','Melee de socos com ataque carregado. 10 dano/golpe, DPS 20.','m'],
+['lasso','Lasso','Chicote melee rápido com ataque carregado. 10 dano/golpe, DPS 25.','m'],
+['leveredge','Leveredge','Rifle de ação por alavanca, preciso. 30 dano/tiro, DPS 60, pente 10.','gp'],
+['longranger','Long Ranger','Rifle com mira; tiros perfurantes. 50 dano/tiro, DPS 37, pente 7.','gp'],
+['minigun','Minigun','Automática que acelera ao atirar. 7 dano, DPS 7–87, pente 300.','ga'],
+['quad','Quad Cylinder','Revólver automático, all-rounder. 9 dano, DPS 64, pente 24.','ga'],
+['shotgun','Shotgun','Escopeta de 7 projéteis. 6×7 dano, DPS 127, pente 10.','gc']];
+const SEC=[
+['banjo','Banjo','Melee de suporte: golpes formam acordes; slam carregado cura você e aliados. 9 dano.','m'],
+['boomerang','Boomerang','Projétil que volta, sem gastar munição. 7 + 7×4 no retorno.','x'],
+['bow','Bow','Arco; flecha totalmente tensionada deixa poça elemental p/ combos. 40 dano.','x'],
+['dual','Dual Revolvers','Pistolas rápidas; ao recarregar viram explosivos. 11 dano, DPS 73, pente 12.','g'],
+['jetpack','Jetpack','Sidearm de mobilidade: voa com combustível e faz mergulho. 3/20 dano.','x'],
+['revolver','Revolver','Sidearm equilibrado e preciso. 15 dano, DPS 45, pente 5.','g'],
+['star','Sheriff Star','Estrela arremessável reaproveitável. 22 dano, DPS 44.','x']];
+// jokers verificados (build de exemplo Wikily): g=grupo, id, nome, raridade, slots, efeito, requisito
+const JK=[
+['P','speedster','Speedster','Legendary',5,'+1% de dano e vel. de ataque a cada 3% de vel. de movimento bônus, até +40%.','any'],
+['P','machinegun','Machine Gun','Legendary',5,'Por missão, +0,3% de vel. de ataque a cada 50 de dano causado.','nomelee'],
+['P','headbang','Headbang','Mythic',4,'+30% de dano em ponto fraco.','nomelee'],
+['P','rungun','Run & Gun','Fine',2,'+30% de vel. de movimento ao atirar.','nomelee'],
+['S','ecotrick','Eco Trick','Unique',2,'Recarregar não desperdiça munição.','firearm'],
+['S','ricochet','Ricochet','Legendary',5,'A bala ricocheteia, 30% de chance de acertar inimigo próximo.','firearm'],
+['S','ammosupply','Ammo Supply','Prime',3,'+5% de chance de inimigos soltarem caixa de munição.','any'],
+['H','hoarder','Hoarder','Mythic',4,'+20% de chance de coletar um Joker gerar outro aleatório.','any'],
+['H','dealer','Joker Dealer','Mythic',4,'+1 HP por Joker ativo.','any'],
+['H','stonks','Stonks','Prime',3,'+20% de chance de baú dar um Joker aleatório.','any'],
+['H','disgrace','Disgrace','Prime',3,'+30% de vel. de movimento. Seu cavalo não quer ficar com você.','any'],
+['H','gunzales','Speedy Gunzales','Fine',2,'+10% de vel. de movimento.','any']];
+const CAP={P:16,S:13,H:16}; // capacidades da build de exemplo (prestígio 5); editáveis
+// upgrades [nome, máx, %/nível ou null=efeito não verificado, unidade]
+const UP={
+P:[['Damage',8,5,'%'],['Attack Speed',16,5,'%'],['Clip Size',16,10,'%'],['Reload Speed',16,null],['Draw Speed',3,null]],
+S:[['Damage',8,5,'%'],['Attack Speed',16,5,'%'],['Ammo Bag',16,5,'%'],['Reload Speed',16,null],['Lifesteal',5,1,'%'],['Accuracy',5,null],['Draw Speed',3,null]],
+H:[['Ammo Bag',16,5,'%'],['Health',6,5,' HP'],['Spell Cooldown Reduction',6,2,'%'],['Speed',6,4,'%'],['Jump Height',6,7,'%'],['Luck',5,null]]};
+const UPSLOTS=26;
+// ---- Ícones importados do jogo (Bloxodes / Wikily) ----
+const BX='https://wiki-media.bloxodes.com/far-far-west/far-far-west/';
+const SPH={thrower:'thrower-79930ac1cb6077fa',geyser:'geyser-9ec331a2e52f72ca',bubble:'bubble-3c529221742e3175',contagion:'contagion-025d61869570afa9',rain:'rain-700d34af7fc61f1a',mino:'mino-095d2dea1d78441e',pistolero:'pistolero-543227af7d70cc76',wallo:'wallo-b8d0d0312797663f',decoyo:'decoyo-fc7df55cfe6e3702',bandito:'bandito-7a15254a64cc1196',strikes:'strikes-df7e103eda75645c',boing:'boing-fd327f63f82d603d',portal:'portal-43f9e35a4c5a6f02',swap:'swap-98a4cc4f8a13772f',thunderstrike:'thunderstrike-3c80d3d203c7c771',fireball:'fireball-36b93b6615fb99b3',firebeam:'firebeam-e13ce17639174158',surcharge:'surcharge-edfb5b964a8e6134',wisp:'wisp-9b570acb01971156',fingerguns:'finger-guns-cc1ad2480cd1089d',breeze:'breeze-273440377428c3fe',bridge:'bridge-041a2afb18292d8f',cube:'cube-47e789ee9aee37cc',glaze:'glaze-6e59607a24e3a431',blizzard:'blizzard-c7148cb0f9217659',drain:'drain-64cbf9020c0eb2f2',rescue:'rescue-816e6d290917cf75',corruption:'corruption-5e18200b17ec1f53',ritual:'ritual-3cf68b1e3ed797ba',doll:'doll-ad21888693e220e8'};
+const WPH={knuckles:'knuckles-92e29fdd59af95fa',lasso:'lasso-9e25bf6497f599c3',leveredge:'leveredge-ca518e3aa3cff414',longranger:'long-ranger-1f2d4c20572e245d',minigun:'minigun-5700b4adf588811c',quad:'quad-cylinder-fbd4a5bc96d605ff',shotgun:'shotgun-1d42844652aa1d79',banjo:'banjo-eb24548ee878cb37',boomerang:'boomerang-e28f2af2f78b819a',bow:'bow-8875bb804d929423',dual:'dual-revolvers-96bc2ba81e7ba3c2',jetpack:'jetpack-948c3b96cdd87a6e',revolver:'revolver-ad2f86a3b0f66047',star:'sheriff-star-30598b269393568a'};
+const WK=(f,w)=>'https://img.wikily.gg/unsafe/w:'+w+'/'+btoa('https://r2.wikily.gg/images/farfarwest/icons/'+f);
+const IMG={};
+SP.forEach(x=>IMG[x.name]=BX+'spells/'+SPH[x.id]+'.png');
+[...PRI,...SEC].forEach(w=>IMG[w[1]]=BX+'weapons/'+WPH[w[0]]+'.webp');
+Object.entries({'Speedster':'T_Icon_Speedster','Machine Gun':'T_Icon_MachineGun','Headbang':'T_Icon_Headband','Run & Gun':'T_Icon_MoveSpeedAfterShoot','Eco Trick':'T_Icon_EcoTrick','Ricochet':'Icon_BulletRicochet','Ammo Supply':'T_Icon_AmmoSupply','Hoarder':'T_Icon_Hoarder','Joker Dealer':'T_Icon_TweakDealer','Stonks':'T_Icon_Stonks','Disgrace':'T_Icon_Disgrace','Speedy Gunzales':'T_Icon_SpeedBoost'}).forEach(([k,f])=>IMG[k]=WK(f+'.webp',128));
+const WM='https://img.wikily.gg/unsafe/w:300/';
+IMG['Definitely Not Cryptic']=WM+'aHR0cHM6Ly9tZWRpYS53aWtpbHkuZ2cvZGJjN2ZmMTQtOGVmNC00NTljLWJhYjQtY2ExNzU1OTNkMzVkLzIwMjYtMDktMDUvYTRkZmYxYjktNjEzOC00Zjg4LTk4NWEtODIxYTk4ZTNiOWUzLWZmdy1oZXJvLWRlZmluaXRlbHktbm90LWNyeXB0aWMtcG9zZWQtMjAyNjA5MDUud2VicA';
+IMG['Phantom']=WM+'aHR0cHM6Ly9tZWRpYS53aWtpbHkuZ2cvZGJjN2ZmMTQtOGVmNC00NTljLWJhYjQtY2ExNzU1OTNkMzVkLzIwMjYtMDktMDUvMTFiZjg3NjgtOTcxMi00MGUxLWI3ZjctNGVhYmRjZmVmNDgyLWZmdy1tb3VudC1jcnlwdGljLXBvc2VkLTIwMjYwOTA1LndlYnA';
+IMG['Bottle Crate']=WM+'aHR0cHM6Ly9tZWRpYS53aWtpbHkuZ2cvZGJjN2ZmMTQtOGVmNC00NTljLWJhYjQtY2ExNzU1OTNkMzVkLzIwMjYtMDktMDUvYjI3ZjdjOGMtNTcxZi00N2M2LTgyODAtMjgyNmQ3NDIyOTM0LWZmdy13ZWFwb24tZ3JlbmFkZS1ib3R0bGUtY3JhdGUtZ2xvdy0yMDI2MDkwNS53ZWJw';
+const UPI={'Damage':'Icon_Damage','Attack Speed':'Icon_FireRate','Clip Size':'T_Icon_Grenade_Ammos','Reload Speed':'Icon_FastReload','Draw Speed':'T_Icon_WeaponSwapSpeed','Ammo Bag':'T_Icon_AmmoBag','Lifesteal':'Icon_LifeSteal','Accuracy':'T_Icon_Accuracy','Health':'Icon_HealBonus','Spell Cooldown Reduction':'Icon_SpellCooldownReduce','Speed':'T_Icon_Speed','Jump Height':'T_Icon_JumpHeight'};
+const upi=n=>UPI[n]?`<img class="ui" src="${WK(UPI[n]+'.webp',48)}" alt="" onerror="this.remove()">`:'';
+
+
+let sel=[],school='Todas',variant=0,qtext='';
+const $=id=>document.getElementById(id);
+const ph=(n,c)=>{const u=IMG[n];return `<div class="ph" style="background:${c}">${n[0]}${u?`<img src="${u}" alt="${n}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'<i>sem img</i>'}</div>`};
+function renderPick(){
+ $('slots').innerHTML=[0,1,2].map(i=>{const s=S[sel[i]];return `<div class="slot" data-i="${i}"><span class="key">${'QEC'[i]}</span>${s?ph(s.name,SCH[s.sch]):''}<div><span class="lab mut">Spell slot ${i+1}</span><div class="nm" style="color:${s?SCH[s.sch]:'var(--dim)'}">${s?s.name:'Escolher'}</div>${s?`<span class="sm mut">${s.sch} · cd ${s.cd}s · toque para remover</span>`:''}</div></div>`}).join('');
+ $('filters').innerHTML=['Todas',...Object.keys(SCH)].map(f=>`<button class="${f==school?'on':''}" data-f="${f}">${f}</button>`).join('');
+ $('spells').innerHTML=SP.filter(x=>(school=='Todas'||x.sch==school)&&x.name.toLowerCase().includes(qtext)).map(x=>`<div class="pk ${sel.includes(x.id)?'sel':''}" data-id="${x.id}">${ph(x.name,SCH[x.sch])}<div><div class="nm">${x.name}</div><span class="sm" style="color:${SCH[x.sch]}">${x.sch}</span> <span class="sm mut">nv ${x.lv} · cd ${x.cd}s</span><div class="sm mut">${x.fx}</div></div></div>`).join('');
+ $('gen').disabled=sel.length!=3;
+ const pc=sel.length==3?combos(sel):null;
+ $('prev').innerHTML=pc?`<div class="pan" style="margin-top:14px"><span class="lab" style="color:var(--brass)">Combos detectados</span> ${pc.length?pc.map(c=>`<span class="tag">${c.n}</span>`).join(''):'<span class="sm warn">nenhum combo documentado entre estas Spells</span>'}</div>`:'';
+}
+$('slots').onclick=e=>{const el=e.target.closest('.slot');if(el){sel.splice(+el.dataset.i,1);renderPick()}};
+$('filters').onclick=e=>{const f=e.target.dataset.f;if(f){school=f;renderPick()}};
+$('spells').onclick=e=>{const c=e.target.closest('.pk');if(!c)return;const id=c.dataset.id,i=sel.indexOf(id);if(i>=0)sel.splice(i,1);else if(sel.length<3)sel.push(id);renderPick()};
+$('gen').onclick=()=>{variant=0;go()};
+$('q').oninput=e=>{qtext=e.target.value.trim().toLowerCase();renderPick()};
+$('clr').onclick=()=>{sel=[];renderPick()};
+$('rnd').onclick=()=>{const a=SP.map(x=>x.id).sort(()=>Math.random()-.5);sel=a.slice(0,3);renderPick()};
+
+// ---- Motor de sinergia ----
+const has=(s,f)=>s.fl.includes(f);
+function combos(ids){
+ const L=ids.map(i=>S[i]),out=[];const add=(n,w,d)=>{if(!out.some(o=>o.n==n))out.push({n,w,d})};
+ const sp=(a,b)=>ids.includes(a)&&ids.includes(b);
+ if(sp('geyser','strikes'))add('Multi-Geyser',4,'Geyser + Strikes');
+ if(sp('bubble','strikes'))add('More Bubble',4,'Bubble + Strikes');
+ if(sp('rain','strikes'))add('Lightning Strikes',4,'Rain + Strikes');
+ if(sp('geyser','fireball'))add('Exploding Geyser',4,'Geyser + Fireball');
+ if(sp('wisp','strikes'))add('Electric Wisp',4,'Wisp + Strikes');
+ if(sp('portal','bandito'))add('Doubled Bandito',4,'Portal + Bandito');
+ if(sp('portal','pistolero'))add('Doubled Pistolero',4,'Portal + Pistolero');
+ if(sp('drain','rain'))add('Drain + Rain (choque Voodoo)',3,'Drain + Rain');
+ const P=L.filter(s=>has(s,'p')),F=L.filter(s=>has(s,'f')),C=L.filter(s=>has(s,'c')),V=L.filter(s=>has(s,'v')),W=L.filter(s=>has(s,'w')),A=L.filter(s=>has(s,'a'));
+ if(P.length&&ids.includes('firebeam'))add('Tornado',4,P[0].name+' + Firebeam');
+ if(P.length&&F.length)add('Chain Reaction',3,P[0].name+' + '+F[0].name);
+ if(P.length&&V.length)add('Healing Candles',3,P[0].name+' + '+V[0].name);
+ if(C.length&&F.length)add('Charged Cactus',3,C[0].name+' + '+F[0].name);
+ if(C.length&&A.length)add('Acid Cactus',3,C[0].name+' + '+A[0].name);
+ if(C.length&&W.length)add('Corrupted Cactus',3,C[0].name+' + '+W[0].name);
+ if(ids.includes('thrower')&&F.length)add('Acid DPS Burst',3,'alvo com Fire/Elec primeiro, depois Thrower');
+ return out;
+}
+function elementFor(ids){const L=ids.map(i=>S[i]).map(s=>s.sch);const c=k=>L.filter(x=>x==k).length;
+ const o=[['Elec',c('Elec')+(c('Cactus')?1:0)],['Acid',c('Acid')],['Pyro',c('Fire')]].sort((a,b)=>b[1]-a[1]);return o[0][1]>0?o[0][0]:null}
+function pickWeapons(ids,v){
+ const L=ids.map(i=>S[i]),dmg=L.filter(s=>has(s,'d')).length,summ=L.filter(s=>has(s,'c')).length,heal=L.some(s=>has(s,'h'));
+ const sc=PRI.map(w=>{let s=0,why=[];
+  if(w[3].includes('p')){s+=3;why.push('precisão e pontos fracos, que combinam com os Jokers Headbang/Machine Gun');}
+  if(w[3].includes('a')){s+=2;why.push('fogo automático para pressionar enquanto as Spells fazem o resto');}
+  if(w[3].includes('c')&&dmg<2){s+=2.5;why.push('cobre dano em área que suas Spells não dão');}
+  if(w[3]=='m'){s+=dmg>=2?0.5:0;why.push('melee sem munição, mas exige ficar perto');}
+  if(w[0]=='leveredge')s+=0.5;return{w,s,why}}).sort((a,b)=>b.s-a.s);
+ const needPuddle=L.some(s=>has(s,'p')||has(s,'f')||has(s,'c'));
+ const el=elementFor(ids);
+ const ss=SEC.map(w=>{let s=0,why=[];
+  if(w[0]=='bow'&&needPuddle){s+=3;why.push('flechas carregadas deixam poças elementais que ativam combos com suas Spells');}
+  if(w[0]=='dual'){s+=2.5;why.push('tiros rápidos aplicam elemento ('+(el||'à sua escolha')+') e a recarga explode');}
+  if(w[0]=='revolver'){s+=1.5;why.push('sidearm preciso e confiável');}
+  if(w[0]=='banjo'&&!heal){s+=3.2;why.push('sua build não tem cura, o slam do Banjo cura você e aliados');}
+  if(w[0]=='jetpack'){s+=1;why.push('mobilidade extra');}
+  return{w,s,why}}).sort((a,b)=>b.s-a.s);
+ return{p:sc[v%3],s:ss[v%3],el};
+}
+function pickJokers(g,pri,sec){
+ const prim=PRI.find(x=>x[0]==pri),secw=SEC.find(x=>x[0]==sec);
+ const ok=j=>{const r=j[6];if(r=='any')return true;
+  if(g=='P'&&r=='nomelee')return prim[3]!='m';
+  if(g=='S'&&r=='firearm')return secw[3]=='g';return true};
+ const pool=JK.filter(j=>j[0]==g&&ok(j));const rank={Unique:5,Legendary:5,Mythic:4,Prime:3,Fine:2};
+ const out=[];let used=0;
+ pool.sort((a,b)=>(rank[b[3]]/b[4])-(rank[a[3]]/a[4])||b[4]-a[4]);
+ for(const j of pool.sort((a,b)=>rank[b[3]]-rank[a[3]])){if(used+j[4]<=CAP[g]){out.push(j);used+=j[4]}}
+ return{out,used,skipped:JK.filter(j=>j[0]==g&&!ok(j))};
+}
+function distribute(k,prio,skip){
+ let left=UPSLOTS;const res=UP[k].map(u=>({u,n:0}));
+ for(const name of prio){const r=res.find(x=>x.u[0]==name);if(!r||skip.includes(name))continue;
+  const give=Math.min(r.u[1],left,Math.ceil(r.u[1]*0.6));r.n=give;left-=give}
+ for(const name of prio){const r=res.find(x=>x.u[0]==name);if(!r||skip.includes(name)||left<=0)continue;const g=Math.min(r.u[1]-r.n,left);r.n+=g;left-=g}
+ return{res,left};
+}
+function build(ids,v){
+ const cb=combos(ids),W=pickWeapons(ids,v),L=ids.map(i=>S[i]);
+ const jp=pickJokers('P',W.p.w[0],W.s.w[0]),js=pickJokers('S',W.p.w[0],W.s.w[0]),jh=pickJokers('H');
+ const noClip=W.p.w[3]=='m',secMelee=['banjo','boomerang','jetpack','star','bow'].includes(W.s.w[0]);
+ const up={
+  P:distribute('P',['Damage','Attack Speed','Reload Speed','Clip Size','Draw Speed'],noClip?['Clip Size','Reload Speed','Draw Speed']:[]),
+  S:distribute('S',['Damage','Lifesteal','Ammo Bag','Attack Speed','Reload Speed','Accuracy','Draw Speed'],secMelee?['Ammo Bag','Reload Speed','Accuracy']:[]),
+  H:distribute('H',['Spell Cooldown Reduction','Health','Speed','Ammo Bag','Jump Height','Luck'],[])};
+ const heal=L.some(s=>has(s,'h')),ctl=L.some(s=>has(s,'u'));
+ const score=cb.reduce((a,c)=>a+c.w,0)+(heal?2:0)+(ctl?1:0)+W.p.s*.3+W.s.s*.3;
+ return{ids,v,cb,W,jp,js,jh,up,score,heal,ctl};
+}
+const jcard=j=>`<div class="card"><div class="row">${ph(j[2],'#b99')}<div><b>${j[2]}</b> <span class="r-${j[3]}">${j[3]}</span><br><span class="tag">${j[4]} slots</span></div></div><p class="sm mut" style="margin:8px 0 0">${j[5]}</p></div>`;
+const pic=n=>{const u=IMG[n];return `<div class="pic">${u?`<img src="${u}" alt="${n}" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span>sem img</span></div>`};
+const jrow=(j,why)=>`<div class="jr">${ph(j[2],'#b8a98a')}<div><span class="nm" style="font-size:17px">${j[2]}</span> <span class="tag r-${j[3]}">${j[3]}</span><div class="sm">${j[5]}</div><div class="sm mut">${why}</div></div><span class="tag">${j[4]} slots</span></div>`;
+const WHY={Speedster:'escala com a velocidade que os Jokers de Hero já dão.','Machine Gun':'dano e cadência crescem ao longo da missão.',Headbang:'pontos fracos são o forte das armas de precisão.','Run & Gun':'barato em slots e mantém você em movimento.','Eco Trick':'recarregar sem perder munição.',Ricochet:'ajuda a limpar grupos com tiros de sidearm.','Ammo Supply':'mais caixas de munição para os dois ammo pools.',Hoarder:'cada Joker coletado pode render outro.','Joker Dealer':'vida extra proporcional aos Jokers equipados.',Stonks:'baús passam a render Jokers.',Disgrace:'velocidade alta, com o custo do cavalo.','Speedy Gunzales':'velocidade com custo baixo em slots.'};
+function upBlock(title,item,k,d){return `<div class="pan"><div class="lab" style="color:var(--brass)">${title}</div><div class="nm" style="margin:4px 0 2px">${item}</div><div class="sm mut">Upgrade slots: <b style="color:var(--ink)">${UPSLOTS-d.left} / ${UPSLOTS}</b></div>`+d.res.map(r=>{const[n,max,pl,un]=r.u;return `<div class="ur">${upi(n)||'<span></span>'}<div>${n}<div class="bar"><i style="width:${r.n/max*100}%"></i></div></div><span class="mut">${r.n} / ${max}</span><b>${pl==null?'—':'+'+r.n*pl+un}</b></div>`}).join('')+`<div class="sm mut" style="margin-top:8px">Prestige · Extra upgrade slots · Extra joker slots: pendente de confirmação. “—” = efeito não verificado.</div></div>`}
+function render(b){
+ const L=b.ids.map(i=>S[i]),sch=[...new Set(L.map(x=>x.sch))],W=b.W;
+ const allJ=[...b.jp.out,...b.js.out,...b.jh.out];
+ const cbl=b.cb.length?b.cb.map(c=>`<li><b>${c.n}</b> — ${c.d}</li>`).join(''):'<li class="warn">Nenhum combo documentado entre estas três Spells.</li>';
+ const weak=[!b.heal&&'sem cura direta',!b.ctl&&'sem controle ou mobilidade',L.every(x=>x.cd>=40)&&'cooldowns longos'].filter(Boolean);
+ const lvl=Math.max(...L.map(x=>x.lv));
+ const prog=[['Loadout',3,3],['Spells',3,3],['Jokers',b.jp.used+b.js.used+b.jh.used,CAP.P+CAP.S+CAP.H],['Cosmetics',3,3],['Upgrades',UPSLOTS*3-b.up.P.left-b.up.S.left-b.up.H.left,UPSLOTS*3]];
+ const tiers=['Fine','Prime','Mythic','Legendary','Unique'].map(r=>[r,allJ.filter(j=>j[3]==r).length]).filter(x=>x[1]);
+ return `<div class="acts"><button id="b-again">Gerar outra build</button><button id="b-change">Trocar Spells</button><button id="b-copy">Copiar build</button><button id="b-link">Copiar link</button><button id="b-fav">☆ Favoritar</button><button id="b-hist">Histórico</button><button id="b-print">Imprimir / PDF</button></div><div id="msg" class="note hide"></div><div id="hist" class="hide"></div>
+<div class="lab mut">Build ${b.v%3+1} de 3 · sinergia interna ${b.score.toFixed(1)} (heurística)</div>
+<h1 id="bt" style="margin:6px 0 0;font-size:clamp(24px,4vw,34px)">${L.map(x=>x.name).join(' · ')}</h1><input class="bn" id="bn" maxlength="60" placeholder="Dê um nome à sua build (opcional)" aria-label="Nome da build">
+<div style="margin-top:6px">${sch.map(x=>`<span class="tag" style="color:${SCH[x]};border-color:${SCH[x]}">${x} ×${L.filter(y=>y.sch==x).length}</span>`).join('')}</div>
+${lvl>1?`<div class="note">Alguma Spell exige nível de escola ${lvl} (desbloqueio em 1, 4, 12, 20 e 35).</div>`:''}
+<div class="sec"><h2>Cosmetics<span>Hero e Mount da build de exemplo</span></h2><div class="g2"><div class="pan">${pic('Definitely Not Cryptic')}<div class="lab mut">Hero</div><div class="nm">Definitely Not Cryptic</div></div><div class="pan">${pic('Phantom')}<div class="lab mut">Mount</div><div class="nm">Phantom</div></div></div></div>
+<div class="sec"><h2>Weapons & Grenade</h2><div class="g3">
+<div class="pan">${pic(W.p.w[1])}<div class="lab mut">Primary</div><div class="nm">${W.p.w[1]}</div><p class="sm">${W.p.w[2]}</p><p class="sm mut">${W.p.why.join('; ')||'opção equilibrada'}.</p></div>
+<div class="pan">${pic(W.s.w[1])}<div class="lab mut">Secondary ${W.el&&['dual','revolver'].includes(W.s.w[0])?`<span class="tag" style="color:var(--brass);border-color:var(--brass)">Elemento: ${W.el}</span>`:''}</div><div class="nm">${W.s.w[1]}</div><p class="sm">${W.s.w[2]}</p><p class="sm mut">${W.s.why.join('; ')||'opção equilibrada'}.</p></div>
+<div class="pan">${pic('Bottle Crate')}<div class="lab mut">Grenade</div><div class="nm">Bottle Crate</div><p class="sm mut">Efeito não verificado (só o nome consta na build de exemplo).</p></div></div></div>
+<div class="sec"><h2>Spells</h2><div class="g3">${L.map((x,i)=>`<div class="pan"><div style="display:flex;gap:10px;align-items:center">${ph(x.name,SCH[x.sch])}<div><span class="key" style="display:inline-grid;width:26px;height:26px;margin-right:6px">${'QEC'[i]}</span><span class="nm">${x.name}</span><div class="sm" style="color:${SCH[x.sch]}">${x.sch} · cd ${x.cd}s</div></div></div><p class="sm">${x.fx}</p><p class="sm mut">Função: ${has(x,'h')?'cura e sustentação':has(x,'c')?'invocação':has(x,'p')?'prepara poça para combos':has(x,'f')?'gatilho elemental e dano':has(x,'u')?'controle e utilidade':'dano'}.</p></div>`).join('')}</div></div>
+<div class="sec"><h2>Jokers<span>limites da build de exemplo; ajuste no jogo se diferirem</span></h2><div class="g3">
+${[['Primary',CAP.P,b.jp],['Secondary',CAP.S,b.js],['Hero',CAP.H,b.jh]].map(([t,c,r])=>`<div class="pan"><div class="lab" style="color:var(--brass)">${t} · ${r.used} / ${c} slots</div>${r.out.map(j=>jrow(j,WHY[j[2]]||'')).join('')}${r.skipped.length?`<div class="sm warn">Omitidos por incompatibilidade: ${r.skipped.map(j=>j[2]).join(', ')}.</div>`:''}</div>`).join('')}</div></div>
+<div class="sec"><h2>Upgrades & Prestige<span>máximos e bônus da build de exemplo</span></h2><div class="g3">${upBlock('Primary',W.p.w[1],'P',b.up.P)}${upBlock('Secondary',W.s.w[1],'S',b.up.S)}${upBlock('Hero','Definitely Not Cryptic','H',b.up.H)}</div></div>
+<div class="sec"><h2>Build profile<span>preenchimento real de cada bloco</span></h2><div class="pan">${prog.map(([n,a,t])=>`<div class="ur" style="grid-template-columns:110px 1fr 70px"><span>${n}</span><div class="bar" style="margin:0"><i style="width:${a/t*100}%"></i></div><span class="mut">${a} / ${t}</span></div>`).join('')}<div class="sm mut" style="margin-top:8px">Prestige: pendente. Tiers: ${tiers.map(x=>`<span class="r-${x[0]}">${x[0]} ×${x[1]}</span>`).join(' · ')}</div></div></div>
+<div class="sec"><h2>Build strategy</h2><div class="g3">
+<div class="pan"><div class="lab" style="color:var(--brass)">Combos</div><ul class="sm">${cbl}</ul><p class="sm mut">Monte o efeito base (poça, invocação) antes de usar o gatilho.</p></div>
+<div class="pan"><div class="lab" style="color:var(--brass)">Como jogar</div><ul class="sm">${L.map(x=>`<li><b>${x.name}</b>: ${x.fx}</li>`).join('')}<li>Foco em <b>${W.p.w[1]}</b>; <b>${W.s.w[1]}</b> de apoio.</li></ul></div>
+<div class="pan"><div class="lab" style="color:var(--brass)">Forças e fraquezas</div><p class="sm">${b.cb.length?'Combos: '+b.cb.map(c=>c.n).join(', ')+'.':'Sem combo documentado.'}</p><p class="sm warn">Fraquezas: ${weak.join('; ')||'nenhuma evidente nos dados'}.</p><p class="sm"><b>Solo:</b> ${b.heal?'a cura própria sustenta a run.':'sem cura nas Spells, dependa de Lifesteal e Joker Dealer.'}</p><p class="sm"><b>Co-op:</b> ${b.heal?'sua cura ('+L.filter(x=>has(x,'h')).map(x=>x.name).join(', ')+') ajuda o grupo.':'considere um Voodoo no lugar de uma Spell ou o Banjo como sidearm.'}</p></div></div>
+<div class="note">Heurística, não garantia. Hero, Mount, Granada e catálogo de Jokers completo ainda pendentes de importação.</div></div>`;
+}
+let curName='';function text(b){const W=b.W,L=b.ids.map(i=>S[i].name);return (curName?curName+'\n':'')+`FAR FAR WEST BUILD\nSpells: ${L.join(' / ')}\nHero: Definitely Not Cryptic | Mount: Phantom\nPrimary: ${W.p.w[1]} | Secondary: ${W.s.w[1]} | Grenade: Bottle Crate\nJokers Primary: ${b.jp.out.map(j=>j[2]).join(', ')}\nJokers Secondary: ${b.js.out.map(j=>j[2]).join(', ')}\nJokers Hero: ${b.jh.out.map(j=>j[2]).join(', ')}\nUpgrades P: ${b.up.P.res.map(r=>r.u[0]+' '+r.n).join(', ')}\nUpgrades S: ${b.up.S.res.map(r=>r.u[0]+' '+r.n).join(', ')}\nUpgrades H: ${b.up.H.res.map(r=>r.u[0]+' '+r.n).join(', ')}`}
+const key=b=>b.ids.join('-')+(b.v?'-v'+b.v:'');
+function store(op,val){try{const k='ffw-'+op;if(val===undefined)return JSON.parse(localStorage.getItem(k)||'[]');localStorage.setItem(k,JSON.stringify(val))}catch(e){return []}}
+function msg(t){const m=$('msg');m.textContent=t;m.classList.remove('hide')}
+function go(){
+ const b=build(sel,variant);$('home').classList.add('hide');const o=$('out');o.classList.remove('hide');o.innerHTML=render(b);
+ try{history.replaceState(null,'','#'+key(b))}catch(e){location.hash=key(b)}
+ const h=store('hist').filter(x=>x!=key(b));h.unshift(key(b));store('hist',h.slice(0,15));
+ try{curName=localStorage.getItem('ffw-name-'+key(b))||''}catch(e){curName=''}
+ const bn=$('bn');bn.value=curName;if(curName)$('bt').textContent=curName;
+ bn.oninput=()=>{curName=bn.value.trim();$('bt').textContent=curName||b.ids.map(i=>S[i].name).join(' · ');try{localStorage.setItem('ffw-name-'+key(b),curName)}catch(e){}};
+ const favs=store('fav');if(favs.includes(key(b)))$('b-fav').textContent='★ Favorita';
+ $('b-again').onclick=()=>{variant++;go();window.scrollTo(0,0)};
+ $('b-change').onclick=()=>{o.classList.add('hide');$('home').classList.remove('hide');renderPick()};
+ $('b-copy').onclick=async()=>{try{await navigator.clipboard.writeText(text(b));msg('Build copiada.')}catch(e){msg('Não foi possível copiar automaticamente. Selecione o texto manualmente.')}};
+ $('b-link').onclick=async()=>{const u=location.href.split('#')[0]+'#'+key(b);try{await navigator.clipboard.writeText(u);msg('Link copiado: '+u)}catch(e){msg('Copie o endereço do navegador: '+u)}};
+ $('b-fav').onclick=()=>{let f=store('fav');if(f.includes(key(b))){f=f.filter(x=>x!=key(b));$('b-fav').textContent='☆ Favoritar'}else{f.push(key(b));$('b-fav').textContent='★ Favorita'}store('fav',f)};
+ $('b-print').onclick=()=>window.print();
+ $('b-hist').onclick=()=>{const hh=$('hist'),f=store('fav');hh.classList.toggle('hide');hh.innerHTML='<div class="card"><b>Histórico</b><ul class="sm">'+store('hist').map(k=>`<li><a href="#${k}" style="color:var(--gold)" data-k="${k}">${k.split('-').filter(x=>S[x]).map(x=>S[x].name).join(' / ')}</a> ${f.includes(k)?'★':''}</li>`).join('')+'</ul><p class="sm mut">Salvo apenas neste navegador.</p></div>'};
+ $('hist').onclick=e=>{const k=e.target.dataset.k;if(k){e.preventDefault();loadKey(k)}};
+}
+function loadKey(k){const p=k.split('-');const ids=p.filter(x=>S[x]);const v=p.find(x=>/^v\d+$/.test(x));if(ids.length==3&&new Set(ids).size==3){sel=ids;variant=v?+v.slice(1):0;go();window.scrollTo(0,0)}}
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(k&&k!=(sel.length==3?key(build(sel,variant)):''))loadKey(k)});
+
+// ---- Personalização visual ----
+const PAL={brass:['Latão','#c9973f','#b0532f'],rust:['Ferrugem','#d9733a','#8f3b22'],cactus:['Cacto','#7fb069','#b0532f'],ice:['Gelo','#6fb7d6','#5a7fa8'],voodoo:['Voodoo','#b184d6','#8a4f9e']};
+const BGS={graphite:['Grafite','#14120e','#1c1914','#3a3328'],black:['Preto','#0a0a0a','#141414','#2e2e2e'],leather:['Couro','#1b120c','#251a11','#4a3624']};
+const TFS={rye:['Western','Rye,Georgia,serif'],serif:['Serifada','Georgia,"Times New Roman",serif'],cond:['Condensada','"Barlow Condensed",Arial Narrow,sans-serif']};
+const DEF={pal:'brass',bg:'graphite',tf:'rye',den:'normal',rad:'3px',img:'on',col:''};
+let CZ={...DEF};
+try{CZ={...DEF,...JSON.parse(localStorage.getItem('ffw-cz')||'{}')}}catch(e){}
+function applyCZ(){
+ const r=document.documentElement.style,p=PAL[CZ.pal]||PAL.brass,g=BGS[CZ.bg]||BGS.graphite;
+ r.setProperty('--brass',CZ.col||p[1]);r.setProperty('--rust',p[2]);
+ r.setProperty('--bg',g[1]);r.setProperty('--paper',g[2]);r.setProperty('--line',g[3]);
+ r.setProperty('--tf',(TFS[CZ.tf]||TFS.rye)[1]);r.setProperty('--rad',CZ.rad);
+ document.body.classList.toggle('compact',CZ.den=='compact');document.body.classList.toggle('noimg',CZ.img=='off');
+ try{localStorage.setItem('ffw-cz',JSON.stringify(CZ))}catch(e){}
+ czUI();
+}
+function czUI(){
+ const grp=(k,lbl,opts)=>`<div class="cz"><span class="lab mut">${lbl}</span>${opts.map(([v,t])=>`<button class="${CZ[k]==v?'on':''}" data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div>`;
+ $('cust').innerHTML=`<div class="lab" style="color:var(--brass)">Personalizar visual</div>
+ <div class="cz"><span class="lab mut">Paleta</span>${Object.entries(PAL).map(([k,v])=>`<button class="sw ${CZ.pal==k&&!CZ.col?'on':''}" data-k="pal" data-v="${k}" style="background:${v[1]}" title="${v[0]}" aria-label="${v[0]}"></button>`).join('')}<label class="sm mut">Cor própria <input type="color" id="czcol" value="${CZ.col||PAL[CZ.pal][1]}"></label></div>
+ ${grp('bg','Fundo',Object.entries(BGS).map(([k,v])=>[k,v[0]]))}
+ ${grp('tf','Título',Object.entries(TFS).map(([k,v])=>[k,v[0]]))}
+ ${grp('den','Densidade',[['normal','Normal'],['compact','Compacta']])}
+ ${grp('rad','Cantos',[['0px','Retos'],['3px','Suaves'],['10px','Arredondados']])}
+ ${grp('img','Imagens',[['on','Mostrar'],['off','Ocultar']])}
+ <div class="cz"><button data-k="reset">Restaurar padrão</button></div><div class="sm mut">Salvo apenas neste navegador.</div>`;
+}
+$('cz-btn').onclick=()=>$('cust').classList.toggle('hide');
+$('cust').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.k=='reset'){CZ={...DEF}}else{CZ[b.dataset.k]=b.dataset.v;if(b.dataset.k=='pal')CZ.col=''}applyCZ()};
+$('cust').oninput=e=>{if(e.target.id=='czcol'){CZ.col=e.target.value;const r=document.documentElement.style;r.setProperty('--brass',CZ.col);try{localStorage.setItem('ffw-cz',JSON.stringify(CZ))}catch(x){}}};
+applyCZ();
+renderPick();if(location.hash.length>1)loadKey(location.hash.slice(1));
+</script></body></html>
