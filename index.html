@@ -394,24 +394,38 @@ function analyze(m){
 }
 const ICO={ok:'✔',warn:'⚠',bad:'✖',info:'•'};
 function repHtml(r){return `<div class="pan"><div class="lab" style="color:var(--brass)">Resultado</div><div class="nm" style="margin:4px 0 8px">${r.verdict}</div><div class="sm mut">${r.bad||0} erro(s) · ${r.warn||0} ressalva(s). Análise baseada só nos dados verificados; é heurística, não garantia.</div><ul class="rep">${r.it.map(x=>`<li class="${x.t=='ok'?'okc':x.t=='warn'?'warn':x.t=='bad'?'bad':'mut'}">${ICO[x.t]} <span style="color:var(--ink)">${x.x}</span></li>`).join('')}</ul></div>`}
+let msel=[],mpri='leveredge',msec='dual',msch='Todas';
 function manForm(){
- const so=i=>`<select class="sel-i" id="ms${i}"><option value="">Spell ${i+1}</option>${SP.map(x=>`<option value="${x.id}">${x.name} (${x.sch})</option>`).join('')}</select>`;
  $('man').innerHTML=`<div class="note">Monte sua build e clique em Analisar. O site confere combos, slots, compatibilidade e upgrades com os dados que temos.</div>
- <div class="sec"><h2>Spells e armas</h2><div class="g3">${so(0)}${so(1)}${so(2)}</div><div class="g2" style="margin-top:10px"><select class="sel-i" id="mp">${PRI.map(w=>`<option value="${w[0]}">Primary: ${w[1]}</option>`).join('')}</select><select class="sel-i" id="mq">${SEC.map(w=>`<option value="${w[0]}">Secondary: ${w[1]}</option>`).join('')}</select></div></div>
- <div class="sec"><h2>Jokers<span>marque os que você usa</span></h2><div class="g3">${JG.map(([g,t])=>`<div class="pan"><div class="lab" style="color:var(--brass)">${t} · <span id="cn-${g}">0 / ${CAP[g]}</span> slots</div>${JK.filter(j=>j[0]==g).map(j=>`<label class="chk"><input type="checkbox" class="jk" data-id="${j[1]}"><span><b>${j[2]}</b> <span class="r-${j[3]}">${j[3]}</span> · ${j[4]} slots<br><span class="mut">${j[5]}</span></span></label>`).join('')}</div>`).join('')}</div></div>
- <div class="sec"><h2>Upgrades<span>pontos por stat</span></h2><div class="g3">${[['P','Primary'],['S','Secondary'],['H','Hero']].map(([k,t])=>`<div class="pan"><div class="lab" style="color:var(--brass)">${t} · <span id="cu-${k}">0 / ${UPSLOTS}</span></div>${UP[k].map(u=>`<div class="ur" style="grid-template-columns:1fr 70px"><span>${u[0]}</span><span><input class="num upi" type="number" min="0" max="${u[1]}" value="0" data-g="${k}" data-n="${u[0]}"> <span class="mut">/${u[1]}</span></span></div>`).join('')}</div>`).join('')}</div></div>
+ <div class="sec"><h2>Spells<span>toque para escolher (3) ou remover</span></h2><div class="slots" id="mslots" style="margin-top:0"></div><div class="flt" id="mflt"></div><div class="pks" id="mgrid"></div></div>
+ <div class="sec"><h2>Weapons</h2><div class="lab mut" style="margin-bottom:6px">Primary</div><div class="pks" id="mpw"></div><div class="lab mut" style="margin:14px 0 6px">Secondary</div><div class="pks" id="msw"></div></div>
+ <div class="sec"><h2>Jokers<span>marque os que você usa</span></h2><div class="g3">${JG.map(([g,t])=>`<div class="pan"><div class="lab" style="color:var(--brass)">${t} · <span id="cn-${g}">0 / ${CAP[g]}</span> slots</div>${JK.filter(j=>j[0]==g).map(j=>`<label class="chk" style="align-items:center"><input type="checkbox" class="jk" data-id="${j[1]}">${ph(j[2],'#b8a98a')}<span><b>${j[2]}</b> <span class="r-${j[3]}">${j[3]}</span> · ${j[4]} slots<br><span class="mut">${j[5]}</span></span></label>`).join('')}</div>`).join('')}</div></div>
+ <div class="sec"><h2>Upgrades<span>pontos por stat</span></h2><div class="g3">${[['P','Primary'],['S','Secondary'],['H','Hero']].map(([k,t])=>`<div class="pan"><div class="lab" style="color:var(--brass)">${t} · <span id="cu-${k}">0 / ${UPSLOTS}</span></div>${UP[k].map(u=>`<div class="ur" style="grid-template-columns:24px 1fr 96px">${upi(u[0])||'<span></span>'}<span>${u[0]}</span><span><input class="num upi" type="number" min="0" max="${u[1]}" value="0" data-g="${k}" data-n="${u[0]}"> <span class="mut">/${u[1]}</span></span></div>`).join('')}</div>`).join('')}</div></div>
  <div class="acts"><button id="m-fill">Preencher com sugestão automática</button><button id="m-go" class="on">Analisar minha build</button><button id="m-copy">Copiar análise</button></div><div id="mres"></div>`;
+ mPick();
+}
+function mPick(){
+ $('mslots').innerHTML=[0,1,2].map(i=>{const x=S[msel[i]];return `<div class="slot" ${x?`data-pk="s" data-v="${x.id}"`:''}><span class="key">${'QEC'[i]}</span>${x?ph(x.name,SCH[x.sch]):''}<div><span class="lab mut">Spell slot ${i+1}</span><div class="nm" style="color:${x?SCH[x.sch]:'var(--dim)'}">${x?x.name:'Escolher abaixo'}</div>${x?`<span class="sm mut">${x.sch} · cd ${x.cd}s</span>`:''}</div></div>`}).join('');
+ $('mflt').innerHTML=['Todas',...Object.keys(SCH)].map(f=>`<button class="${f==msch?'on':''}" data-pk="f" data-v="${f}">${f}</button>`).join('');
+ $('mgrid').innerHTML=SP.filter(x=>msch=='Todas'||x.sch==msch).map(x=>`<div class="pk ${msel.includes(x.id)?'sel':''}" data-pk="s" data-v="${x.id}">${ph(x.name,SCH[x.sch])}<div><div class="nm">${x.name}</div><span class="sm" style="color:${SCH[x.sch]}">${x.sch}</span> <span class="sm mut">cd ${x.cd}s</span><div class="sm mut">${x.fx}</div></div></div>`).join('');
+ const wp=(w,k,cur)=>`<div class="pk ${cur==w[0]?'sel':''}" data-pk="${k}" data-v="${w[0]}">${ph(w[1],'#b8a98a')}<div><div class="nm">${w[1]}</div><div class="sm mut">${w[2]}</div></div></div>`;
+ $('mpw').innerHTML=PRI.map(w=>wp(w,'p',mpri)).join('');$('msw').innerHTML=SEC.map(w=>wp(w,'q',msec)).join('');
+}
+function manPick(k,v){
+ if(k=='s'){const i=msel.indexOf(v);if(i>=0)msel.splice(i,1);else if(msel.length<3)msel.push(v)}
+ else if(k=='p')mpri=v;else if(k=='q')msec=v;else if(k=='f')msch=v;
+ mPick();
 }
 let lastRep='';
-function readM(){const q=x=>[...document.querySelectorAll(x)];const up={P:{},S:{},H:{}};q('.upi').forEach(i=>up[i.dataset.g][i.dataset.n]=+i.value||0);return{ids:[0,1,2].map(i=>$('ms'+i).value),pri:$('mp').value,sec:$('mq').value,jokers:q('.jk').filter(c=>c.checked).map(c=>c.dataset.id),up}}
+function readM(){const q=x=>[...document.querySelectorAll(x)];const up={P:{},S:{},H:{}};q('.upi').forEach(i=>up[i.dataset.g][i.dataset.n]=+i.value||0);return{ids:[msel[0]||'',msel[1]||'',msel[2]||''],pri:mpri,sec:msec,jokers:q('.jk').filter(c=>c.checked).map(c=>c.dataset.id),up}}
 function updCnt(){const m=readM();for(const [g] of JG){$('cn-'+g).textContent=m.jokers.map(id=>JK.find(j=>j[1]==id)).filter(j=>j[0]==g).reduce((a,j)=>a+j[4],0)+' / '+CAP[g]}for(const k of ['P','S','H'])$('cu-'+k).textContent=Object.values(m.up[k]).reduce((a,b)=>a+b,0)+' / '+UPSLOTS}
-function fillFrom(){const m=readM();let ids=m.ids.filter(i=>S[i]);if(new Set(ids).size<3){alert('Escolha 3 Spells diferentes primeiro.');return}
- const b=build(ids,0);$('mp').value=b.W.p.w[0];$('mq').value=b.W.s.w[0];const on=[...b.jp.out,...b.js.out,...b.jh.out].map(j=>j[1]);
+function fillFrom(){if(msel.length<3){alert('Escolha as 3 Spells primeiro.');return}
+ const b=build(msel,0);mpri=b.W.p.w[0];msec=b.W.s.w[0];const on=[...b.jp.out,...b.js.out,...b.jh.out].map(j=>j[1]);
  document.querySelectorAll('.jk').forEach(c=>c.checked=on.includes(c.dataset.id));
- for(const k of ['P','S','H'])b.up[k].res.forEach(r=>{const i=document.querySelector(`.upi[data-g="${k}"][data-n="${r.u[0]}"]`);if(i)i.value=r.n});updCnt()}
+ for(const k of ['P','S','H'])b.up[k].res.forEach(r=>{const i=document.querySelector(`.upi[data-g="${k}"][data-n="${r.u[0]}"]`);if(i)i.value=r.n});mPick();updCnt()}
 manForm();
 $('man').onchange=e=>{if(e.target.matches('.jk,.upi'))updCnt()};
-$('man').onclick=e=>{const id=e.target.id;if(id=='m-fill')fillFrom();if(id=='m-go'){const r=analyze(readM());$('mres').innerHTML=repHtml(r);lastRep=r.verdict+'\n'+r.it.map(x=>ICO[x.t]+' '+x.x).join('\n')}if(id=='m-copy'){try{navigator.clipboard.writeText(lastRep||'Faça a análise primeiro.')}catch(x){}}};
+$('man').onclick=e=>{const c=e.target.closest('[data-pk]');if(c){manPick(c.dataset.pk,c.dataset.v);return}const id=e.target.id;if(id=='m-fill')fillFrom();if(id=='m-go'){const r=analyze(readM());$('mres').innerHTML=repHtml(r);lastRep=r.verdict+'\n'+r.it.map(x=>ICO[x.t]+' '+x.x).join('\n')}if(id=='m-copy'){try{navigator.clipboard.writeText(lastRep||'Faça a análise primeiro.')}catch(x){}}};
 $('mode-a').onclick=()=>{$('man').classList.add('hide');$('out').classList.add('hide');$('home').classList.remove('hide');$('mode-a').classList.add('on');$('mode-m').classList.remove('on')};
 $('mode-m').onclick=()=>{$('home').classList.add('hide');$('out').classList.add('hide');$('man').classList.remove('hide');$('mode-m').classList.add('on');$('mode-a').classList.remove('on')};
 renderPick();if(location.hash.length>1)loadKey(location.hash.slice(1));
